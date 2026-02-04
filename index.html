@@ -29,6 +29,7 @@
   <p>Chill rides • Secret spots • Insta vibes</p>
 </header>
 
+
 <section>
   <h2>About Me</h2>
   <p>Hi! I'm Pavel, your MotoBuddy in Porto 🛵. I’ve explored over 30,000 km across Portugal, discovering secret spots, hidden cafés, and the coolest local views. No boring lectures, just music, chill rides, and Instagram-worthy photos!</p>
@@ -54,6 +55,67 @@
     <img src="images/tour3.jpg" alt="Tour 3">
     <p>Spend the day discovering Porto like a local, with food stops, photos, and chill rides. Price: 1000€ (private/day).</p>
   </div>
+</section>
+
+<section id="booking">
+  <h2>Book a ride</h2>
+  <p>Leave your details — I’ll confirm the time and route on WhatsApp.</p>
+
+  <form name="booking"
+        method="POST"
+        action="/thank-you.html"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field">
+
+    <input type="hidden" name="form-name" value="booking" />
+
+    <p style="display:none;">
+      <label>Don’t fill this out: <input name="bot-field" /></label>
+    </p>
+
+    <p>
+      <label>
+        Name<br />
+        <input type="text" name="name" required />
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Preferred date<br />
+        <input type="date" name="date" required />
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Number of riders<br />
+        <select name="riders" required>
+          <option value="">Select</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4+</option>
+        </select>
+      </label>
+    </p>
+
+    <p>
+      <label>
+        WhatsApp or Email<br />
+        <input type="text" name="contact" required />
+      </label>
+    </p>
+
+    <p>
+      <label>
+        Message (optional)<br />
+        <textarea name="message" rows="4"></textarea>
+      </label>
+    </p>
+
+    <button type="submit">Send booking request</button>
+  </form>
 </section>
 
 <section class="booking">
