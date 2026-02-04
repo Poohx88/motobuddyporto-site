@@ -5,30 +5,100 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moto Buddy Porto</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
+    /* Global */
+    html { scroll-behavior: smooth; }
     body { font-family: 'Roboto', sans-serif; margin:0; padding:0; line-height:1.6; color:#333; }
+    section { padding:40px 20px; max-width:900px; margin:auto; }
+    h2 { color:#FF6600; margin-bottom:20px; }
+
+    /* Header */
     header { background: #FF6600; color: #fff; padding: 60px 20px; text-align:center; }
     header h1 { margin: 0; font-size:2.5em; }
     header p { font-size:1.2em; margin-top:10px; }
-    section { padding:40px 20px; max-width:900px; margin:auto; }
-    h2 { color:#FF6600; margin-bottom:20px; }
+
+    .cta {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: #FF6600;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .cta:hover { opacity: 0.95; }
+
+    /* Tours */
     .tour { margin-bottom:30px; }
     .tour img { width:100%; max-height:300px; object-fit:cover; border-radius:10px; }
-    .contact, .booking { background:#f4f4f4; padding:40px 20px; text-align:center; border-radius:10px; margin-bottom:40px; }
+
+    /* Contact */
+    .contact { background:#f4f4f4; padding:40px 20px; text-align:center; border-radius:10px; margin-bottom:40px; }
     .contact a { color:#FF6600; text-decoration:none; font-weight:bold; }
-    input, textarea, button { width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ccc; font-size:1em; }
-    button { background:#FF6600; color:#fff; border:none; cursor:pointer; font-weight:bold; }
+
+    /* Booking section */
+    #booking {
+      background:#f4f4f4;
+      border-radius: 14px;
+      padding: 40px 20px;
+      margin: 20px auto 40px;
+      max-width: 900px;
+      text-align: left;
+    }
+    #booking .booking-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    #booking h2 { margin-top: 0; }
+    #booking p { margin: 0 0 16px; }
+
+    #booking form p { margin: 0 0 14px; }
+    #booking label { display: block; font-weight: 700; margin-bottom: 6px; }
+    #booking small { display:block; margin-top:6px; color:#666; font-weight: 400; }
+
+    input, textarea, select, button {
+      width:100%;
+      padding:10px;
+      margin:5px 0;
+      border-radius:10px;
+      border:1px solid #ccc;
+      font-size:1em;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    button {
+      background:#FF6600;
+      color:#fff;
+      border:none;
+      cursor:pointer;
+      font-weight:bold;
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
     button:hover { background:#e65c00; }
+
     footer { text-align:center; padding:20px; font-size:0.9em; color:#777; }
+
+    @media (max-width: 600px) {
+      header { padding: 44px 16px; }
+      header h1 { font-size: 2em; }
+      section { padding: 28px 16px; }
+      #booking { padding: 28px 16px; }
+    }
   </style>
 </head>
+
 <body>
 
 <header>
   <h1>Moto Buddy Porto 🏍️🎵</h1>
   <p>Chill rides • Secret spots • Insta vibes</p>
+  <a class="cta" href="#booking">Book a ride</a>
 </header>
-
 
 <section>
   <h2>About Me</h2>
@@ -58,89 +128,64 @@
 </section>
 
 <section id="booking">
-  <h2>Book a ride</h2>
-  <p>Leave your details — I’ll confirm the time and route on WhatsApp.</p>
+  <div class="booking-wrap">
+    <h2>Book a ride</h2>
+    <p>Leave your details — I’ll confirm the time and route on WhatsApp.</p>
 
-  <form name="booking"
-        method="POST"
-        action="/thank-you.html"
-        data-netlify="true"
-        data-netlify-honeypot="bot-field">
+    <form name="booking"
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          data-netlify-redirect="/thank-you.html">
 
-    <input type="hidden" name="form-name" value="booking" />
+      <input type="hidden" name="form-name" value="booking" />
 
-    <p style="display:none;">
-      <label>Don’t fill this out: <input name="bot-field" /></label>
-    </p>
+      <p style="display:none;">
+        <label>Don’t fill this out: <input name="bot-field" /></label>
+      </p>
 
-    <p>
-      <label>
-        Name<br />
-        <input type="text" name="name" required />
-      </label>
-    </p>
+      <p>
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" required />
+      </p>
 
-    <p>
-      <label>
-        Preferred date<br />
-        <input type="date" name="date" required />
-      </label>
-    </p>
+      <p>
+        <label for="date">Preferred date</label>
+        <input id="date" type="date" name="date" required />
+      </p>
 
-    <p>
-      <label>
-        Number of riders<br />
-        <select name="riders" required>
+      <p>
+        <label for="riders">Number of riders</label>
+        <select id="riders" name="riders" required>
           <option value="">Select</option>
           <option>1</option>
           <option>2</option>
           <option>3</option>
           <option>4+</option>
         </select>
-      </label>
-    </p>
+      </p>
 
-    <p>
-      <label>
-        WhatsApp or Email<br />
-        <input type="text" name="contact" required />
-      </label>
-    </p>
+      <p>
+        <label for="contact">WhatsApp or Email</label>
+        <input id="contact" type="text" name="contact" required />
+        <small>Best option: WhatsApp (I reply faster).</small>
+      </p>
 
-    <p>
-      <label>
-        Message (optional)<br />
-        <textarea name="message" rows="4"></textarea>
-      </label>
-    </p>
+      <p>
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </p>
 
-    <button type="submit">Send booking request</button>
-  </form>
-</section>
-
-<section class="booking">
-  <h2>Book Your Ride</h2>
-  <form name="booking" method="POST" data-netlify="true">
-    <input type="hidden" name="form-name" value="booking">
-    <input type="text" name="name" placeholder="Your Name" required>
-    <input type="email" name="email" placeholder="Your Email" required>
-    <input type="tel" name="phone" placeholder="Phone / WhatsApp / Telegram" required>
-    <select name="tour" required>
-      <option value="">Select Tour</option>
-      <option value="1 Hour Chill Ride">1 Hour Chill Ride</option>
-      <option value="2 Hour Adventure">2 Hour Adventure</option>
-      <option value="Full Day Custom Ride">Full Day Custom Ride</option>
-    </select>
-    <textarea name="notes" placeholder="Additional notes (optional)"></textarea>
-    <button type="submit">Book Now 🚀</button>
-  </form>
+      <button type="submit">Send booking request</button>
+    </form>
+  </div>
 </section>
 
 <section class="contact">
   <h2>Contact Me</h2>
   <p>📧 <a href="mailto:hello@motobuddyporto.com">hello@motobuddyporto.com</a></p>
   <p>📱 <a href="tel:+351916156751">+351 916 156 751</a> (Calls / WhatsApp / Telegram)</p>
-  <p>📸 <a href="https://www.instagram.com/motobuddyporto" target="_blank">@motobuddyporto</a></p>
+  <p>📸 <a href="https://www.instagram.com/motobuddyporto" target="_blank" rel="noopener">motobuddyporto</a></p>
 </section>
 
 <footer>
