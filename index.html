@@ -1,88 +1,469 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moto Buddy Porto</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoBuddy Porto</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
-    body { font-family: 'Roboto', sans-serif; margin:0; padding:0; line-height:1.6; color:#333; }
-    header { background: #FF6600; color: #fff; padding: 60px 20px; text-align:center; }
-    header h1 { margin: 0; font-size:2.5em; }
-    header p { font-size:1.2em; margin-top:10px; }
+    /* Global */
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Roboto', sans-serif; margin:0; padding:0; line-height:1.6; color:#333; background:#fff; }
     section { padding:40px 20px; max-width:900px; margin:auto; }
-    h2 { color:#FF6600; margin-bottom:20px; }
-    .tour { margin-bottom:30px; }
-    .tour img { width:100%; max-height:300px; object-fit:cover; border-radius:10px; }
-    .contact, .booking { background:#f4f4f4; padding:40px 20px; text-align:center; border-radius:10px; margin-bottom:40px; }
-    .contact a { color:#FF6600; text-decoration:none; font-weight:bold; }
-    input, textarea, button { width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ccc; font-size:1em; }
-    button { background:#FF6600; color:#fff; border:none; cursor:pointer; font-weight:bold; }
+    h2 { color:#FF6600; margin:0 0 16px; }
+    h3 { margin: 0 0 10px; }
+    p { margin: 0 0 14px; }
+    a { color:#FF6600; }
+
+    /* Header / Hero */
+    header {
+      background: #FF6600;
+      color: #fff;
+      padding: 70px 20px 60px;
+      text-align:center;
+    }
+    header h1 { margin: 0; font-size:2.7em; letter-spacing:0.2px; }
+    header .tagline { font-size: 1.25em; margin-top: 10px; font-weight: 700; }
+    header .subtag { max-width: 860px; margin: 14px auto 0; font-size: 1.05em; opacity: 0.98; }
+    header .hero-actions { margin-top: 18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+    .cta {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: #FF6600;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .cta:hover { opacity: 0.95; }
+
+    .cta.secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+
+    /* Helpers */
+    .muted { color:#666; }
+    .kicker {
+      font-weight:700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color:#FF6600;
+      font-size: 0.85em;
+      margin-bottom: 10px;
+    }
+    .kicker.black { color:#000; text-transform:none; letter-spacing:0; font-size: 1em; margin-bottom: 8px; }
+    .card { background:#f4f4f4; border-radius: 14px; padding: 18px; }
+
+    /* Feature grid */
+    .grid {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .grid .item {
+      background:#f4f4f4;
+      border-radius: 14px;
+      padding: 14px 14px;
+      font-weight: 700;
+    }
+
+    /* Tours */
+    .tour { margin-bottom:18px; }
+    .tour img { width:100%; max-height:320px; object-fit:cover; border-radius:12px; margin: 10px 0 10px; }
+    .tour-meta { display:flex; gap:12px; flex-wrap:wrap; margin: 6px 0 10px; }
+    .pill {
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 102, 0, 0.10);
+      color:#C94F00;
+      font-weight:700;
+      font-size: 0.9em;
+    }
+    .tour-block h4 { margin: 14px 0 8px; }
+    .tour-block ul { margin: 8px 0 0; padding-left: 18px; }
+    .tour-block li { margin: 6px 0; }
+
+    /* NEW: pastel backgrounds for each tour (same “pale” intensity as grey) */
+    .tour-bg-1 { background: #eef6ff; } /* pale blue */
+    .tour-bg-2 { background: #fff9e6; } /* pale yellow */
+    .tour-bg-3 { background: #fff0f5; } /* pale pink */
+    .tour-bg-4 { background: #f4efff; } /* pale purple */
+
+    .solo-note { margin-top: 16px; font-weight: 700; }
+    .solo-note span { background: rgba(255, 102, 0, 0.10); color:#C94F00; padding: 8px 10px; border-radius: 12px; display:inline-block; }
+
+    /* Instagram highlight */
+    .ig-highlight {
+      border-radius: 14px;
+      padding: 18px;
+      background: #fff7f0;
+      border: 2px solid rgba(255, 102, 0, 0.25);
+    }
+    .ig-highlight strong { display:block; font-size: 1.05em; margin-bottom: 6px; }
+    .ig-highlight .ig-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .ig-btn {
+      display:inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #FF6600;
+      color:#fff;
+      font-weight: 700;
+      text-decoration:none;
+      border: 0;
+      white-space: nowrap;
+    }
+    .ig-btn:hover { opacity: 0.95; }
+
+    /* Booking section */
+    #booking {
+      background:#f4f4f4;
+      border-radius: 14px;
+      padding: 40px 20px;
+      margin: 20px auto 40px;
+      max-width: 900px;
+      text-align: left;
+    }
+    #booking .booking-wrap { max-width: 760px; margin: 0 auto; }
+    #booking h2 { margin-top: 0; }
+    #booking form p { margin: 0 0 14px; }
+    #booking label { display: block; font-weight: 700; margin-bottom: 6px; }
+
+    input, textarea, select, button {
+      width:100%;
+      padding:12px 14px;
+      margin:5px 0;
+      border-radius:10px;
+      border:1px solid #ccc;
+      font-size:1em;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+
+    button {
+      background:#FF6600;
+      color:#fff;
+      border:none;
+      cursor:pointer;
+      font-weight:bold;
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
     button:hover { background:#e65c00; }
+
+    /* Contact */
+    .contact { background:#f4f4f4; padding:40px 20px; text-align:center; border-radius:14px; margin: 0 auto 40px; max-width:900px; }
+    .contact a { color:#FF6600; text-decoration:none; font-weight:bold; }
+    .contact .ig-mini {
+      margin-top: 14px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 2px solid rgba(255, 102, 0, 0.18);
+      text-align:left;
+      max-width: 720px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .contact .ig-mini strong { display:block; margin-bottom: 6px; }
+
+    /* Footer */
     footer { text-align:center; padding:20px; font-size:0.9em; color:#777; }
+    .footer-ig { text-align:center; margin-bottom: 10px; }
+    .footer-ig strong { display:block; color:#333; margin-bottom: 4px; }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 52px 16px 44px; }
+      header h1 { font-size: 2.1em; }
+      section { padding: 28px 16px; }
+      #booking { padding: 28px 16px; }
+      .ig-highlight .ig-row { justify-content:flex-start; }
+    }
   </style>
 </head>
+
 <body>
 
 <header>
-  <h1>Moto Buddy Porto 🏍️🎵</h1>
-  <p>Chill rides • Secret spots • Insta vibes</p>
+  <h1>MotoBuddy Porto</h1>
+  <div class="tagline">Discover Porto like a local — on two wheels</div>
+  <p class="subtag">
+    Private scooter tours with a local guide. Hidden viewpoints, secret cafés, authentic neighborhoods, and zero tourist crowds.
+    Explore Porto comfortably on a Honda ADV 350 and experience the city from the inside.
+    Ride with your favorite music — relaxed, personal, and unhurried.
+  </p>
+
+  <div class="hero-actions">
+    <a class="cta" href="#booking">Book your ride</a>
+    <a class="cta secondary" href="#tours">See tours</a>
+  </div>
+
+
+<a href="https://www.instagram.com/motobuddyporto"
+   target="_blank"
+   rel="noopener"
+   class="hero-ig"
+   style="
+     display:block;
+     margin:16px auto 0;
+     padding:12px 18px;
+     max-width:250px;
+     text-align:center;
+     background:#f2f2f2;
+     color:#000;
+     font-weight:700;
+     text-decoration:none;
+     border-radius:999px;
+     border:2px solid #f2f2f2;
+   ">
+  CHECK OUR INSTAGRAM FOR MORE PHOTOS!
+</a>
+
+
 </header>
 
-<section>
-  <h2>About Me</h2>
-  <p>Hi! I'm Pavel, your MotoBuddy in Porto 🛵. I’ve explored over 30,000 km across Portugal, discovering secret spots, hidden cafés, and the coolest local views. No boring lectures, just music, chill rides, and Instagram-worthy photos!</p>
+<section id="about">
+  <div class="kicker black">Meet your MotoBuddy:</div>
+  <h2>hi, my name is Pavel! ✌️</h2>
+
+  <!-- Your photo (rectangular) -->
+  <img src="images/me1.jpg" alt="Pavel – your MotoBuddy in Porto" width="180">
+
+  <p>I’ll be your MotoBuddy in Porto.</p>
+
+  <p>
+    I moved to Portugal with my family over three years ago and completely fell in love with this city, the country, and its people.
+    MotoBuddy was created from a simple idea: to share Porto the way locals experience it — relaxed, authentic, and full of character.
+  </p>
+
+  <p>
+    Forget crowded buses and rushed group tours. On a comfortable and powerful Honda ADV 350 maxi-scooter, we’ll explore Porto smoothly and safely,
+    with the freedom to stop wherever the city surprises us.
+  </p>
+
+  <p>
+    We’ll ride through historic neighborhoods, visit the best viewpoints, discover hidden spots most visitors never find,
+    and stop at cozy local cafés with amazing food. Along the way, I’ll share stories about Porto, local life, and the small details that make this city special.
+  </p>
+
+  <p class="muted">
+    Each tour is private, flexible, and unhurried — designed around you, not a fixed schedule.
+  </p>
 </section>
 
-<section>
-  <h2>My Tours</h2>
+<section id="why">
+  <div class="kicker black">Why choose MotoBuddy:</div>
+  <h2>Private, comfortable, local</h2>
 
-  <div class="tour">
-    <h3>1 Hour Chill Ride</h3>
-    <img src="images/tour1.jpg" alt="Tour 1">
-    <p>Enjoy a relaxed 1-hour ride through the best hidden streets of Porto. Music, photo stops, and local vibes included. Price: 60-70€ per person.</p>
-  </div>
-
-  <div class="tour">
-    <h3>2 Hour Adventure</h3>
-    <img src="images/tour2.jpg" alt="Tour 2">
-    <p>Extend your ride and explore more secret spots and cafés. Perfect for capturing the best Instagram shots. Price: 120-140€ per person.</p>
-  </div>
-
-  <div class="tour">
-    <h3>Full Day Custom Ride</h3>
-    <img src="images/tour3.jpg" alt="Tour 3">
-    <p>Spend the day discovering Porto like a local, with food stops, photos, and chill rides. Price: 1000€ (private/day).</p>
+  <div class="grid">
+    <div class="item">🛵 Comfortable maxi-scooter Honda ADV 350</div>
+    <div class="item">😊 Private tour — just you and your guide</div>
+    <div class="item">🌄 Best viewpoints &amp; secret locations</div>
+    <div class="item">☕ Hidden local cafés and food spots</div>
+    <div class="item">🧭 Flexible route &amp; relaxed pace</div>
+    <div class="item">❤️ Real local experience, not a scripted tour</div>
+    <div class="item">🎶 Ride with your favorite music</div>
+    <div class="item">🌊 Enjoy the sun and ocean views</div>
   </div>
 </section>
 
-<section class="booking">
-  <h2>Book Your Ride</h2>
-  <form name="booking" method="POST" data-netlify="true">
-    <input type="hidden" name="form-name" value="booking">
-    <input type="text" name="name" placeholder="Your Name" required>
-    <input type="email" name="email" placeholder="Your Email" required>
-    <input type="tel" name="phone" placeholder="Phone / WhatsApp / Telegram" required>
-    <select name="tour" required>
-      <option value="">Select Tour</option>
-      <option value="1 Hour Chill Ride">1 Hour Chill Ride</option>
-      <option value="2 Hour Adventure">2 Hour Adventure</option>
-      <option value="Full Day Custom Ride">Full Day Custom Ride</option>
-    </select>
-    <textarea name="notes" placeholder="Additional notes (optional)"></textarea>
-    <button type="submit">Book Now 🚀</button>
-  </form>
+<section id="tours">
+  <div class="kicker black">Choose your tour:</div>
+  <h2>Pick your vibe</h2>
+
+  <p class="muted">
+    Whether it’s your first time in Porto or you want to see the city from a new perspective, there’s a ride for you.
+    Short ride, half-day, or extended experience — all private and flexible.
+  </p>
+
+  <div class="tour card tour-block tour-bg-1">
+    <h3>Chill Porto Ride</h3>
+    <div class="tour-meta">
+      <span class="pill">Duration: ~1 hour</span>
+      <span class="pill">Price: €65</span>
+    </div>
+
+    <p>
+      A relaxed introduction to Porto on two wheels — easy, scenic, and unhurried. Perfect for your first day in the city.
+    </p>
+
+    <h4>What you’ll experience</h4>
+    <ul>
+      <li>Atmospheric historic neighborhoods</li>
+      <li>Scenic viewpoints over the river</li>
+      <li>Short photo stops</li>
+      <li>Ride with your favorite music</li>
+    </ul>
+
+    <h4>Typical route</h4>
+    <p class="muted">Stops may include Ribeira, Dom Luís I Bridge, and scenic viewpoints overlooking the Douro River.</p>
+
+    <h4>Flexibility note</h4>
+    <p class="muted">Route and stops adapt to traffic, weather, and your preferences.</p>
+  </div>
+
+  <div class="tour card tour-block tour-bg-2">
+    <h3>Hidden Porto Experience</h3>
+    <div class="tour-meta">
+      <span class="pill">Duration: ~2–2.5 hours</span>
+      <span class="pill">Price: €120</span>
+    </div>
+
+    <p>
+      Go beyond postcard views and explore Porto from the inside — hidden streets, local vibes, and time to actually enjoy the city.
+    </p>
+
+    <h4>What you’ll experience</h4>
+    <ul>
+      <li>Hidden streets and local neighborhoods</li>
+      <li>Secret viewpoints most visitors miss</li>
+      <li>Cozy local cafés (optional stop)</li>
+      <li>Ride with your favorite music</li>
+    </ul>
+
+    <h4>Typical route</h4>
+    <p class="muted">Stops may include São Bento Station, Sé Cathedral, local viewpoints, and the Atlantic coast at Foz do Douro.</p>
+
+    <h4>Flexibility note</h4>
+    <p class="muted">This is private and unhurried — not a rushed group tour.</p>
+  </div>
+
+  <div class="tour card tour-block tour-bg-3">
+    <h3>Extended Porto Ride</h3>
+    <div class="tour-meta">
+      <span class="pill">Duration: ~3.5–4 hours</span>
+      <span class="pill">Price: €180</span>
+    </div>
+
+    <p>
+      A deeper, slower exploration for those who want more than highlights — more neighborhoods, longer stops, and a relaxed pace.
+    </p>
+
+    <h4>What you’ll experience</h4>
+    <ul>
+      <li>More viewpoints and neighborhoods</li>
+      <li>Longer photo stops and breaks</li>
+      <li>Optional café or food stop</li>
+      <li>Ride with your favorite music</li>
+    </ul>
+
+    <h4>Typical route</h4>
+    <p class="muted">Stops may include Porto’s historic center, Dom Luís I Bridge, Serra do Pilar, Foz do Douro, café with the best traditional sandwich - bifana in the city, and scenic coastal roads.</p>
+
+    <h4>Flexibility note</h4>
+    <p class="muted">We shape the ride around your interests, not a fixed schedule.</p>
+  </div>
+
+  <div class="tour card tour-block tour-bg-4">
+    <h3>Custom Private Ride</h3>
+    <div class="tour-meta">
+      <span class="pill">Duration: flexible</span>
+      <span class="pill">Price: From €220</span>
+    </div>
+
+    <p>
+      Want something specific? A special viewpoint, café, photo session, ocean ride, or a completely custom route —
+      we’ll build your MotoBuddy experience around your wishes.
+    </p>
+
+    <h4>What you’ll experience</h4>
+    <ul>
+      <li>A route built around your preferences</li>
+      <li>Flexible timing and stops</li>
+      <li>Local tips + best photo moments</li>
+      <li>Ride with your favorite music</li>
+    </ul>
+
+    <h4>Typical route</h4>
+    <p class="muted">Your choice • Your pace • Your vibe</p>
+
+    <h4>Flexibility note</h4>
+    <p class="muted">Tell me what you want in the booking form — I’ll suggest the best plan.</p>
+  </div>
+
+  <p class="solo-note" style="text-align:center;">
+  <span>ℹ️ Tours are private and designed for one guest at a time.</span>
+</p>
+
+  <div class="ig-highlight" style="margin-top:18px;">
+    <div class="ig-row">
+      <div>
+        <strong>See real rides in Porto.</strong>
+        <div class="muted">Watch photos &amp; videos on our Instagram to feel the vibe before you book.</div>
+      </div>
+      <a class="ig-btn" href="https://www.instagram.com/motobuddyporto" target="_blank" rel="noopener">Open Instagram</a>
+    </div>
+  </div>
+
+ 
 </section>
 
-<section class="contact">
-  <h2>Contact Me</h2>
+<section id="booking">
+  <div class="booking-wrap">
+    <div class="kicker black">Ready to ride Porto?</div>
+    <h2>Book your ride</h2>
+    <p>Skip the crowds. Feel the city. Ride Porto the MotoBuddy way.</p>
+    <p class="muted">Leave your details — I’ll confirm the time and route on WhatsApp or email.</p>
+
+    <form name="booking"
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          data-netlify-redirect="/thank-you.html">
+
+      <input type="hidden" name="form-name" value="booking" />
+
+      <p style="display:none;">
+        <label>Don’t fill this out: <input name="bot-field" /></label>
+      </p>
+
+      <p>
+        <label for="name">Your name</label>
+        <input id="name" type="text" name="name" required />
+      </p>
+
+      <p>
+        <label for="date">Preferred date</label>
+        <input id="date" type="date" name="date" required />
+      </p>
+
+      <p>
+        <label for="contact">Your WhatsApp number or email</label>
+        <input id="contact" type="text" name="contact" required />
+      </p>
+
+      <p>
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </p>
+
+      <button type="submit">Send booking request</button>
+    </form>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact:</h2>
   <p>📧 <a href="mailto:hello@motobuddyporto.com">hello@motobuddyporto.com</a></p>
-  <p>📱 <a href="tel:+351916156751">+351 916 156 751</a> (Calls / WhatsApp / Telegram)</p>
-  <p>📸 <a href="https://www.instagram.com/motobuddyporto" target="_blank">@motobuddyporto</a></p>
+  <p>☎️ <a href="tel:+351916156751">+351 916 156 751</a> (Calls / WhatsApp / Telegram)</p>
+  <p>Our Instagram: 📸 <a href="https://www.instagram.com/motobuddyporto" target="_blank" rel="noopener">motobuddyporto</a></p>
+
+  <div class="ig-mini" style="text-align:center;">
+    <strong>See real rides in Porto.</strong>
+    <div class="muted">Watch photos &amp; videos on our Instagram to feel the vibe before you book.</div>
+  </div>
 </section>
 
 <footer>
-  © 2026 Moto Buddy Porto. All rights reserved.
+ 
+  © 2026 MotoBuddy Porto. All rights reserved.
 </footer>
 
 </body>
